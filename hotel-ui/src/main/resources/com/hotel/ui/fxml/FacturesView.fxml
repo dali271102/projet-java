@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+
+<VBox spacing="15" xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.hotel.ui.controller.FacturesController">
+
+  <Label text="Gestion des Factures" styleClass="title-label"/>
+
+  <HBox spacing="20">
+    <VBox styleClass="card" spacing="10" prefWidth="280">
+      <Label text="Generer une facture" styleClass="form-label" style="-fx-font-weight:bold"/>
+      <Label text="Reservation" styleClass="form-label"/>
+      <ComboBox fx:id="cbReservation" promptText="Choisir reservation"/>
+      <HBox spacing="10">
+        <Button text="Generer"       styleClass="btn-primary" onAction="#genererFacture"/>
+        <Button text="Marquer Payee" styleClass="btn-success" onAction="#marquerPayee"/>
+      </HBox>
+      <Label fx:id="lblMessage" styleClass="message-label"/>
+    </VBox>
+
+    <VBox styleClass="card" HBox.hgrow="ALWAYS">
+      <TableView fx:id="table" VBox.vgrow="ALWAYS">
+        <columns>
+          <TableColumn fx:id="colId"      text="ID"      prefWidth="50"/>
+          <TableColumn fx:id="colClient"  text="Client"  prefWidth="150"/>
+          <TableColumn fx:id="colDate"    text="Date"    prefWidth="120"/>
+          <TableColumn fx:id="colMontant" text="Montant" prefWidth="100"/>
+          <TableColumn fx:id="colPayee"   text="Payee"   prefWidth="80"/>
+        </columns>
+      </TableView>
+    </VBox>
+  </HBox>
+</VBox>

@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+
+<VBox spacing="15" xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.hotel.ui.controller.ClientsController">
+
+  <Label text="Gestion des Clients" styleClass="title-label"/>
+
+  <HBox spacing="20">
+    <VBox styleClass="card" spacing="10" prefWidth="280">
+      <Label text="Ajouter un client" styleClass="form-label" style="-fx-font-weight:bold"/>
+      <Label text="Nom" styleClass="form-label"/>
+      <TextField fx:id="tfNom" promptText="Nom"/>
+      <Label text="Prenom" styleClass="form-label"/>
+      <TextField fx:id="tfPrenom" promptText="Prenom"/>
+      <Label text="CIN" styleClass="form-label"/>
+      <TextField fx:id="tfCin" promptText="CIN"/>
+      <Label text="Email" styleClass="form-label"/>
+      <TextField fx:id="tfEmail" promptText="Email"/>
+      <Label text="Telephone" styleClass="form-label"/>
+      <TextField fx:id="tfTel" promptText="Telephone"/>
+      <HBox spacing="10">
+        <Button text="Ajouter"   styleClass="btn-primary" onAction="#ajouterClient"/>
+        <Button text="Supprimer" styleClass="btn-danger"  onAction="#supprimerClient"/>
+      </HBox>
+      <Label fx:id="lblMessage" styleClass="message-label"/>
+    </VBox>
+
+    <VBox styleClass="card" HBox.hgrow="ALWAYS" spacing="10">
+
+      <!-- 🔍 Barre de recherche ajoutée ici -->
+      <TextField fx:id="tfRecherche" promptText="🔍 Rechercher par nom, prénom ou CIN..."/>
+
+      <TableView fx:id="table" VBox.vgrow="ALWAYS">
+        <columns>
+          <TableColumn fx:id="colId"     text="ID"        prefWidth="50"/>
+          <TableColumn fx:id="colNom"    text="Nom"       prefWidth="120"/>
+          <TableColumn fx:id="colPrenom" text="Prenom"    prefWidth="120"/>
+          <TableColumn fx:id="colCin"    text="CIN"       prefWidth="100"/>
+          <TableColumn fx:id="colEmail"  text="Email"     prefWidth="160"/>
+          <TableColumn fx:id="colTel"    text="Telephone" prefWidth="110"/>
+        </columns>
+      </TableView>
+    </VBox>
+  </HBox>
+</VBox>

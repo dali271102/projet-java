@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+
+<VBox spacing="15" xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.hotel.ui.controller.ReservationsController">
+
+  <Label text="Gestion des Reservations" styleClass="title-label"/>
+
+  <HBox spacing="20">
+    <VBox styleClass="card" spacing="10" prefWidth="280">
+      <Label text="Nouvelle reservation" styleClass="form-label" style="-fx-font-weight:bold"/>
+      <Label text="Client" styleClass="form-label"/>
+      <ComboBox fx:id="cbClient" promptText="Choisir client"/>
+      <Label text="Chambre disponible" styleClass="form-label"/>
+      <ComboBox fx:id="cbChambre" promptText="Choisir chambre"/>
+      <Label text="Date arrivee" styleClass="form-label"/>
+      <DatePicker fx:id="dpArrivee"/>
+      <Label text="Date depart" styleClass="form-label"/>
+      <DatePicker fx:id="dpDepart"/>
+      <HBox spacing="10">
+        <Button text="Reserver"  styleClass="btn-primary" onAction="#creerReservation"/>
+        <Button text="Annuler"   styleClass="btn-danger"  onAction="#annulerReservation"/>
+      </HBox>
+      <Label fx:id="lblMessage" styleClass="message-label"/>
+    </VBox>
+
+    <VBox styleClass="card" HBox.hgrow="ALWAYS">
+      <TableView fx:id="table" VBox.vgrow="ALWAYS">
+        <columns>
+          <TableColumn fx:id="colId"      text="ID"       prefWidth="50"/>
+          <TableColumn fx:id="colClient"  text="Client"   prefWidth="130"/>
+          <TableColumn fx:id="colChambre" text="Chambre"  prefWidth="80"/>
+          <TableColumn fx:id="colArrivee" text="Arrivee"  prefWidth="100"/>
+          <TableColumn fx:id="colDepart"  text="Depart"   prefWidth="100"/>
+          <TableColumn fx:id="colStatut"  text="Statut"   prefWidth="100"/>
+          <TableColumn fx:id="colMontant" text="Montant"  prefWidth="90"/>
+        </columns>
+      </TableView>
+    </VBox>
+  </HBox>
+</VBox>

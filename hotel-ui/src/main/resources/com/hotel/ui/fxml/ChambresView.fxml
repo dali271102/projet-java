@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+
+<VBox spacing="15" xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.hotel.ui.controller.ChambresController">
+
+  <Label text="Gestion des Chambres" styleClass="title-label"/>
+
+  <HBox spacing="20">
+    <VBox styleClass="card" spacing="10" prefWidth="280">
+      <Label text="Ajouter une chambre" styleClass="form-label" style="-fx-font-weight:bold"/>
+      <Label text="Numero" styleClass="form-label"/>
+      <TextField fx:id="tfNumero" promptText="Ex: 101"/>
+      <Label text="Type" styleClass="form-label"/>
+      <ComboBox fx:id="cbType" promptText="Choisir..."/>
+      <Label text="Prix / nuit (DH)" styleClass="form-label"/>
+      <TextField fx:id="tfPrix" promptText="Ex: 350"/>
+      <Label text="Description" styleClass="form-label"/>
+      <TextField fx:id="tfDescription" promptText="Optionnel"/>
+      <HBox spacing="10">
+        <Button text="Ajouter"    styleClass="btn-primary"  onAction="#ajouterChambre"/>
+        <Button text="Supprimer"  styleClass="btn-danger"   onAction="#supprimerChambre"/>
+      </HBox>
+      <Label fx:id="lblMessage" styleClass="message-label"/>
+    </VBox>
+
+    <VBox styleClass="card" HBox.hgrow="ALWAYS">
+      <TableView fx:id="table" VBox.vgrow="ALWAYS">
+        <columns>
+          <TableColumn fx:id="colId"     text="ID"          prefWidth="50"/>
+          <TableColumn fx:id="colNumero" text="Numero"      prefWidth="80"/>
+          <TableColumn fx:id="colType"   text="Type"        prefWidth="100"/>
+          <TableColumn fx:id="colPrix"   text="Prix/nuit"   prefWidth="100"/>
+          <TableColumn fx:id="colDispo"  text="Disponible"  prefWidth="100"/>
+        </columns>
+      </TableView>
+    </VBox>
+  </HBox>
+</VBox>

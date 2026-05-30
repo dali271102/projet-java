@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.hotel.ui.controller.MainController"
+            prefWidth="1100" prefHeight="700">
+
+  <!-- SIDEBAR GAUCHE -->
+  <left>
+    <VBox styleClass="sidebar" spacing="5" prefWidth="200">
+
+      <!-- LOGO -->
+      <VBox alignment="CENTER" style="-fx-padding: 20 10 20 10;">
+        <Label text="🏨" style="-fx-font-size: 36px;"/>
+        <Label text="Hotel Manager"
+               style="-fx-font-size: 16px; -fx-font-weight: bold;
+                              -fx-text-fill: white; -fx-wrap-text: true;
+                              -fx-alignment: center;"/>
+      </VBox>
+
+      <!-- SEPARATEUR -->
+      <Separator style="-fx-background-color: rgba(255,255,255,0.2);"/>
+
+      <!-- MENU -->
+      <VBox spacing="3" style="-fx-padding: 10 8 10 8;">
+        <Button text="🛏️   Chambres"
+                styleClass="nav-button"
+                onAction="#showChambres"
+                maxWidth="Infinity"/>
+        <Button text="👤   Clients"
+                styleClass="nav-button"
+                onAction="#showClients"
+                maxWidth="Infinity"/>
+        <Button text="📅   Réservations"
+                styleClass="nav-button"
+                onAction="#showReservations"
+                maxWidth="Infinity"/>
+        <Button text="💰   Factures"
+                styleClass="nav-button"
+                onAction="#showFactures"
+                maxWidth="Infinity"/>
+      </VBox>
+
+      <!-- SPACER -->
+      <Region VBox.vgrow="ALWAYS"/>
+
+      <!-- SEPARATEUR -->
+      <Separator style="-fx-background-color: rgba(255,255,255,0.2);"/>
+
+      <!-- USER INFO -->
+      <VBox style="-fx-padding: 10;" spacing="5">
+        <Label fx:id="userLabel"
+               text="👤 Admin"
+               style="-fx-text-fill: white; -fx-font-size: 12px;"/>
+        <Button text="🚪 Déconnexion"
+                onAction="#logout"
+                maxWidth="Infinity"
+                style="-fx-background-color: rgba(231,76,60,0.8);
+                               -fx-text-fill: white;
+                               -fx-background-radius: 8;
+                               -fx-font-size: 12px;
+                               -fx-cursor: hand;"/>
+      </VBox>
+
+    </VBox>
+  </left>
+
+  <!-- CONTENU PRINCIPAL -->
+  <center>
+    <VBox>
+      <!-- HEADER -->
+      <HBox fx:id="headerBar"
+            style="-fx-background-color: white;
+                         -fx-padding: 15 20;
+                         -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 5, 0, 0, 2);">
+        <Label fx:id="pageTitle"
+               text="Tableau de Bord"
+               style="-fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: #2c3e50;"/>
+      </HBox>
+
+      <!-- ZONE CONTENU -->
+      <StackPane fx:id="contentArea"
+                 VBox.vgrow="ALWAYS"
+                 style="-fx-background-color: #f5f6fa; -fx-padding: 20;"/>
+    </VBox>
+  </center>
+
+  <!-- STATUS BAR -->
+  <bottom>
+    <HBox style="-fx-background-color: #2c3e50; -fx-padding: 6 15;">
+      <Label fx:id="statusBar"
+             text="✅ Prêt"
+             style="-fx-text-fill: white; -fx-font-size: 12px;"/>
+    </HBox>
+  </bottom>
+
+</BorderPane>

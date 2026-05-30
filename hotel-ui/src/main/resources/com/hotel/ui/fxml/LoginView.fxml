@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<StackPane xmlns="http://javafx.com/javafx"
+           xmlns:fx="http://javafx.com/fxml"
+           fx:controller="com.hotel.ui.controller.LoginController"
+           style="-fx-background-color: linear-gradient(to bottom right, #1a1a2e, #16213e, #0f3460);">
+
+    <VBox alignment="CENTER" spacing="0"
+          maxWidth="420" maxHeight="520"
+          style="-fx-background-color: white;
+                 -fx-background-radius: 20;
+                 -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.4), 30, 0, 0, 10);">
+
+        <!-- HEADER -->
+        <VBox alignment="CENTER" spacing="8"
+              style="-fx-background-color: linear-gradient(to right, #667eea, #764ba2);
+                     -fx-background-radius: 20 20 0 0;
+                     -fx-padding: 35 20 35 20;">
+            <Label text="🏨" style="-fx-font-size: 48px;"/>
+            <Label text="Hotel Manager"
+                   style="-fx-font-size: 26px; -fx-font-weight: bold; -fx-text-fill: white;"/>
+            <Label text="Système de Gestion Hôtelière"
+                   style="-fx-font-size: 13px; -fx-text-fill: rgba(255,255,255,0.8);"/>
+        </VBox>
+
+        <!-- FORM -->
+        <VBox spacing="20" style="-fx-padding: 35 40 35 40;">
+
+            <VBox spacing="6">
+                <Label text="Nom d'utilisateur"
+                       style="-fx-font-size: 13px; -fx-font-weight: bold; -fx-text-fill: #555;"/>
+                <TextField fx:id="usernameField"
+                           promptText="Entrez votre username"
+                           style="-fx-background-radius: 10;
+                                  -fx-border-radius: 10;
+                                  -fx-border-color: #ddd;
+                                  -fx-padding: 12;
+                                  -fx-font-size: 14px;"/>
+            </VBox>
+
+            <VBox spacing="6">
+                <Label text="Mot de passe"
+                       style="-fx-font-size: 13px; -fx-font-weight: bold; -fx-text-fill: #555;"/>
+                <PasswordField fx:id="passwordField"
+                               promptText="Entrez votre mot de passe"
+                               style="-fx-background-radius: 10;
+                                      -fx-border-radius: 10;
+                                      -fx-border-color: #ddd;
+                                      -fx-padding: 12;
+                                      -fx-font-size: 14px;"/>
+            </VBox>
+
+            <Label fx:id="errorLabel" text=""
+                   style="-fx-text-fill: #e74c3c; -fx-font-size: 13px;"
+                   wrapText="true"/>
+
+            <Button text="Se Connecter"
+                    onAction="#handleLogin"
+                    maxWidth="Infinity"
+                    style="-fx-background-color: linear-gradient(to right, #667eea, #764ba2);
+                           -fx-text-fill: white;
+                           -fx-font-size: 15px;
+                           -fx-font-weight: bold;
+                           -fx-background-radius: 10;
+                           -fx-padding: 13;
+                           -fx-cursor: hand;"/>
+        </VBox>
+    </VBox>
+</StackPane>
